@@ -5,21 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>리와일드 코리아 | 사람의 길을 비켜, 자연의 길을 돌려주다</title>
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+  <!-- 폰트 -->
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 
+  <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Pretendard', sans-serif;
     }
 
     body {
-      background-color: #f5f7f5;
+      background-color: #f6fdf8;
       color: #222;
       overflow-x: hidden;
       scroll-behavior: smooth;
+      font-family: 'Gowun Dodum', sans-serif;
     }
 
     section {
@@ -31,117 +32,177 @@
       text-align: center;
       padding: 2rem;
       transition: all 0.8s ease;
+      position: relative;
     }
 
+    /* ===== Hero Section ===== */
     .hero {
-      background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
+                  url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       color: white;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
     }
 
     .hero h1 {
-      font-size: 3rem;
-      font-weight: 700;
+      font-family: 'Jua', sans-serif;
+      font-size: 3.2rem;
+      letter-spacing: 1px;
       margin-bottom: 1rem;
+      background: linear-gradient(90deg, #b2f7ef, #f2f7b2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      font-size: 1.2rem;
+      font-size: 1.3rem;
+      font-weight: 500;
       max-width: 600px;
+      line-height: 1.6;
     }
 
+    /* ===== Titles & Text ===== */
     .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
+      font-family: 'Jua', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 600;
       color: #1b4332;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
     }
 
     .section-desc {
       max-width: 700px;
-      font-size: 1.1rem;
-      line-height: 1.6;
-      color: #444;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #333;
     }
 
     .highlight {
       color: #2d6a4f;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    /* ===== Sections ===== */
+    .core, .intro, .stories {
+      background: #ffffffc0;
+      backdrop-filter: blur(8px);
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+      margin: 4vh;
+      padding: 3rem 1.5rem;
     }
 
     .campaign {
-      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       color: white;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
 
+    /* ===== Story Cards ===== */
     .stories {
-      background-color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.8rem;
     }
 
     .story-card {
       width: 90%;
-      max-width: 500px;
-      background-color: #f2f8f3;
-      border-radius: 20px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      padding: 1.5rem;
-      transition: transform 0.3s;
+      max-width: 520px;
+      background-color: rgba(237, 255, 241, 0.9);
+      border-radius: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      padding: 1.6rem;
+      transition: all 0.4s ease;
     }
 
     .story-card:hover {
-      transform: scale(1.03);
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
     }
 
     .story-card h3 {
       color: #2d6a4f;
       margin-bottom: 0.5rem;
+      font-family: 'Jua', sans-serif;
     }
 
+    /* ===== CTA ===== */
     .cta {
-      background-color: #1b4332;
+      background: linear-gradient(135deg, #2d6a4f, #1b4332);
       color: white;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
     }
 
     .cta button {
-      background-color: #74c69d;
+      background: linear-gradient(90deg, #74c69d, #95d5b2);
       border: none;
-      padding: 0.8rem 1.6rem;
-      border-radius: 30px;
-      font-size: 1rem;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
       color: #fff;
+      font-family: 'Jua', sans-serif;
       cursor: pointer;
-      transition: all 0.3s;
-      margin-top: 1.2rem;
+      transition: all 0.3s ease;
+      margin-top: 1.4rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
     }
 
     .cta button:hover {
-      background-color: #95d5b2;
-      transform: scale(1.05);
+      transform: scale(1.08);
+      background: linear-gradient(90deg, #a9e5bb, #d8f3dc);
+      color: #1b4332;
     }
 
     footer {
       background-color: #081c15;
       color: #ddd;
       text-align: center;
-      padding: 1.5rem;
-      font-size: 0.9rem;
+      padding: 1.6rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
     }
 
-    /* fade-in animation */
+    /* ===== Fade-in Animation ===== */
     .fade-in {
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(40px);
       transition: opacity 1s ease-out, transform 1s ease-out;
     }
-
     .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* ===== Glow separator between sections ===== */
+    section::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #74c69d, #95d5b2);
+      box-shadow: 0 0 15px #95d5b2;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .section-desc {
+        font-size: 1rem;
+      }
+      .story-card {
+        padding: 1.2rem;
+      }
     }
   </style>
 </head>
@@ -199,7 +260,7 @@
   <section class="cta fade-in">
     <h2 class="section-title">후원 및 문의</h2>
     <p class="section-desc">당신의 손길이 한 생태계를 살립니다.<br>리와일드 코리아와 함께 자연을 다시 일으켜 세우세요.</p>
-    <button onclick="alert('감사합니다. 후원 페이지는 준비 중입니다.')">후원하기</button>
+    <button onclick="alert('감사합니다. 후원 페이지는 준비 중입니다 🌿')">후원하기</button>
   </section>
 
   <footer>
@@ -207,7 +268,7 @@
   </footer>
 
   <script>
-    // 스크롤 시 섹션 등장 애니메이션
+    // 스크롤 시 페이드인 효과
     const sections = document.querySelectorAll('.fade-in');
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -216,7 +277,6 @@
         }
       });
     }, { threshold: 0.2 });
-
     sections.forEach(section => observer.observe(section));
   </script>
 </body>
