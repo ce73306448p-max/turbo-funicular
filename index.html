@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>리와일드 코리아 | 사람의 길을 비켜, 자연의 길을 돌려주다</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Pretendard', sans-serif;
+    }
+
+    body {
+      background-color: #f5f7f5;
+      color: #222;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      transition: all 0.8s ease;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #1b4332;
+    }
+
+    .section-desc {
+      max-width: 700px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .highlight {
+      color: #2d6a4f;
+      font-weight: 600;
+    }
+
+    .campaign {
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .stories {
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .story-card {
+      width: 90%;
+      max-width: 500px;
+      background-color: #f2f8f3;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      transition: transform 0.3s;
+    }
+
+    .story-card:hover {
+      transform: scale(1.03);
+    }
+
+    .story-card h3 {
+      color: #2d6a4f;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta {
+      background-color: #1b4332;
+      color: white;
+    }
+
+    .cta button {
+      background-color: #74c69d;
+      border: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 1.2rem;
+    }
+
+    .cta button:hover {
+      background-color: #95d5b2;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background-color: #081c15;
+      color: #ddd;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Hero Section -->
+  <section class="hero fade-in">
+    <h1>리와일드 코리아</h1>
+    <p>사람의 길을 비켜, <br>자연의 길을 돌려주다.</p>
+  </section>
+
+  <!-- 소개 Section -->
+  <section class="intro fade-in">
+    <h2 class="section-title">우리는 자연과 다시 연결됩니다</h2>
+    <p class="section-desc">
+      <span class="highlight">리와일드 코리아</span>는 잃어버린 야생의 터전을 되찾고,  
+      인간과 동물이 함께 살아가는 생태적 균형을 회복하기 위해 활동합니다.  
+      우리는 도로와 개발로 단절된 자연의 흐름을 다시 잇습니다.
+    </p>
+  </section>
+
+  <!-- 핵심활동 Section -->
+  <section class="core fade-in">
+    <h2 class="section-title">핵심 활동</h2>
+    <p class="section-desc">
+      🦌 서식지 복원 프로젝트 — 산림과 하천의 생태 연결 통로 구축<br>
+      🚗 로드킬 방지 캠페인 — 도로 주변 생태울타리 설치 및 인식 확산<br>
+      🪶 시민 참여형 모니터링 — 함께 기록하고, 함께 지키는 프로그램
+    </p>
+  </section>
+
+  <!-- 캠페인 참여 Section -->
+  <section class="campaign fade-in">
+    <h2 class="section-title">캠페인 참여</h2>
+    <p class="section-desc">
+      지금, 당신의 한 걸음이 한 생명을 살립니다.<br>
+      ‘리와일드 챌린지’에 참여하고 자연으로의 복귀 여정에 동참하세요.
+    </p>
+  </section>
+
+  <!-- 뉴스 / 스토리 Section -->
+  <section class="stories fade-in">
+    <h2 class="section-title">뉴스 & 스토리</h2>
+    <div class="story-card">
+      <h3>🌲 멸종위기 너구리, 새 보금자리 찾다</h3>
+      <p>리와일드 코리아의 서식지 복원 구역에서 너구리 가족이 새로 발견되었습니다.</p>
+    </div>
+    <div class="story-card">
+      <h3>🚸 로드킬 제로 캠페인</h3>
+      <p>전국 1200명의 시민이 참여한 도로 생태 보호 활동이 성과를 내고 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 후원 / 문의 Section -->
+  <section class="cta fade-in">
+    <h2 class="section-title">후원 및 문의</h2>
+    <p class="section-desc">당신의 손길이 한 생태계를 살립니다.<br>리와일드 코리아와 함께 자연을 다시 일으켜 세우세요.</p>
+    <button onclick="alert('감사합니다. 후원 페이지는 준비 중입니다.')">후원하기</button>
+  </section>
+
+  <footer>
+    © 2025 리와일드 코리아 | 사람의 길을 비켜, 자연의 길을 돌려주다
+  </footer>
+
+  <script>
+    // 스크롤 시 섹션 등장 애니메이션
+    const sections = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
