@@ -3,280 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>리와일드 코리아 | 사람의 길을 비켜, 자연의 길을 돌려주다</title>
-
-  <!-- 폰트 -->
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
-
+  <title>리와일드 코리아 | Rewild Korea</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --green: #6FBF73;
+      --beige: #FFF8F0;
+      --brown: #5E503F;
+      --cream: #F5EFE7;
+      --accent: #A7C957;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Nunito', 'Gowun Dodum', sans-serif;
     }
 
     body {
-      background-color: #f6fdf8;
-      color: #222;
+      background: var(--beige);
+      color: #2f2f2f;
       overflow-x: hidden;
-      scroll-behavior: smooth;
-      font-family: 'Gowun Dodum', sans-serif;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--brown);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--green);
     }
 
     section {
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      transition: all 0.8s ease;
-      position: relative;
-    }
-
-    /* ===== Hero Section ===== */
-    .hero {
-      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
-                  url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-      color: white;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
-    }
-
-    .hero h1 {
-      font-family: 'Jua', sans-serif;
-      font-size: 3.2rem;
-      letter-spacing: 1px;
-      margin-bottom: 1rem;
-      background: linear-gradient(90deg, #b2f7ef, #f2f7b2);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      font-size: 1.3rem;
-      font-weight: 500;
-      max-width: 600px;
-      line-height: 1.6;
-    }
-
-    /* ===== Titles & Text ===== */
-    .section-title {
-      font-family: 'Jua', sans-serif;
-      font-size: 2.4rem;
-      font-weight: 600;
-      color: #1b4332;
-      margin-bottom: 1rem;
-      letter-spacing: 0.5px;
-    }
-
-    .section-desc {
-      max-width: 700px;
-      font-size: 1.15rem;
-      line-height: 1.7;
-      color: #333;
-    }
-
-    .highlight {
-      color: #2d6a4f;
-      font-weight: 700;
-    }
-
-    /* ===== Sections ===== */
-    .core, .intro, .stories {
-      background: #ffffffc0;
-      backdrop-filter: blur(8px);
-      border-radius: 25px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
-      margin: 4vh;
-      padding: 3rem 1.5rem;
-    }
-
-    .campaign {
-      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
-                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-      color: white;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    /* ===== Story Cards ===== */
-    .stories {
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 1.8rem;
-    }
-
-    .story-card {
-      width: 90%;
-      max-width: 520px;
-      background-color: rgba(237, 255, 241, 0.9);
-      border-radius: 25px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-      padding: 1.6rem;
-      transition: all 0.4s ease;
-    }
-
-    .story-card:hover {
-      transform: translateY(-6px) scale(1.03);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .story-card h3 {
-      color: #2d6a4f;
-      margin-bottom: 0.5rem;
-      font-family: 'Jua', sans-serif;
-    }
-
-    /* ===== CTA ===== */
-    .cta {
-      background: linear-gradient(135deg, #2d6a4f, #1b4332);
-      color: white;
-      box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
-    }
-
-    .cta button {
-      background: linear-gradient(90deg, #74c69d, #95d5b2);
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 50px;
-      font-size: 1.1rem;
-      color: #fff;
-      font-family: 'Jua', sans-serif;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      margin-top: 1.4rem;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-    }
-
-    .cta button:hover {
-      transform: scale(1.08);
-      background: linear-gradient(90deg, #a9e5bb, #d8f3dc);
-      color: #1b4332;
-    }
-
-    footer {
-      background-color: #081c15;
-      color: #ddd;
-      text-align: center;
-      padding: 1.6rem;
-      font-size: 0.95rem;
-      letter-spacing: 0.3px;
-    }
-
-    /* ===== Fade-in Animation ===== */
-    .fade-in {
+      padding: 5rem 2rem;
       opacity: 0;
       transform: translateY(40px);
-      transition: opacity 1s ease-out, transform 1s ease-out;
+      transition: all 1s ease;
     }
-    .fade-in.visible {
+
+    section.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* ===== Glow separator between sections ===== */
-    section::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 4px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #74c69d, #95d5b2);
-      box-shadow: 0 0 15px #95d5b2;
+    #home {
+      background: linear-gradient(-45deg, #DFF0D8, #FFF8F0, #E7F3EC, #F5EFE7);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      text-align: center;
     }
 
-    /* ===== Responsive ===== */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #home h2 {
+      font-size: 2.8rem;
+      color: var(--brown);
+      margin-bottom: 1rem;
+    }
+
+    #home p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      color: #4a4a4a;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--green);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .content {
+      max-width: 800px;
+      text-align: center;
+      line-height: 1.8;
+      color: #444;
+    }
+
+    #campaign button {
+      margin-top: 1.5rem;
+      background: var(--accent);
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #campaign button:hover {
+      background: var(--green);
+    }
+
+    footer {
+      background: var(--brown);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+
     @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.3rem;
+      header {
+        flex-direction: column;
+        text-align: center;
       }
+
+      nav a {
+        margin: 0.5rem;
+      }
+
+      #home h2 {
+        font-size: 2rem;
+      }
+
       .section-title {
-        font-size: 1.8rem;
-      }
-      .section-desc {
-        font-size: 1rem;
-      }
-      .story-card {
-        padding: 1.2rem;
+        font-size: 1.6rem;
       }
     }
   </style>
 </head>
-
 <body>
-  <!-- Hero Section -->
-  <section class="hero fade-in">
+  <header>
     <h1>리와일드 코리아</h1>
-    <p>사람의 길을 비켜, <br>자연의 길을 돌려주다.</p>
+    <nav>
+      <a href="#home">소개</a>
+      <a href="#activity">핵심활동</a>
+      <a href="#campaign">캠페인참여</a>
+      <a href="#news">뉴스/스토리</a>
+      <a href="#contact">후원/문의</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2>사람의 길을 비켜, 자연의 길을 돌려주다</h2>
+    <p>리와일드 코리아는 야생동물의 서식지를 복원하고 로드킬을 줄이기 위해 노력하는 비영리 재단입니다.</p>
   </section>
 
-  <!-- 소개 Section -->
-  <section class="intro fade-in">
-    <h2 class="section-title">우리는 자연과 다시 연결됩니다</h2>
-    <p class="section-desc">
-      <span class="highlight">리와일드 코리아</span>는 잃어버린 야생의 터전을 되찾고,  
-      인간과 동물이 함께 살아가는 생태적 균형을 회복하기 위해 활동합니다.  
-      우리는 도로와 개발로 단절된 자연의 흐름을 다시 잇습니다.
-    </p>
-  </section>
-
-  <!-- 핵심활동 Section -->
-  <section class="core fade-in">
-    <h2 class="section-title">핵심 활동</h2>
-    <p class="section-desc">
-      🦌 서식지 복원 프로젝트 — 산림과 하천의 생태 연결 통로 구축<br>
-      🚗 로드킬 방지 캠페인 — 도로 주변 생태울타리 설치 및 인식 확산<br>
-      🪶 시민 참여형 모니터링 — 함께 기록하고, 함께 지키는 프로그램
-    </p>
-  </section>
-
-  <!-- 캠페인 참여 Section -->
-  <section class="campaign fade-in">
-    <h2 class="section-title">캠페인 참여</h2>
-    <p class="section-desc">
-      지금, 당신의 한 걸음이 한 생명을 살립니다.<br>
-      ‘리와일드 챌린지’에 참여하고 자연으로의 복귀 여정에 동참하세요.
-    </p>
-  </section>
-
-  <!-- 뉴스 / 스토리 Section -->
-  <section class="stories fade-in">
-    <h2 class="section-title">뉴스 & 스토리</h2>
-    <div class="story-card">
-      <h3>🌲 멸종위기 너구리, 새 보금자리 찾다</h3>
-      <p>리와일드 코리아의 서식지 복원 구역에서 너구리 가족이 새로 발견되었습니다.</p>
-    </div>
-    <div class="story-card">
-      <h3>🚸 로드킬 제로 캠페인</h3>
-      <p>전국 1200명의 시민이 참여한 도로 생태 보호 활동이 성과를 내고 있습니다.</p>
+  <section id="activity">
+    <h3 class="section-title">🌿 핵심 활동</h3>
+    <div class="content">
+      <p>우리는 도로와 서식지를 연결하는 생태통로를 조성하고, 산과 들의 야생동물이 안전하게 살아갈 수 있도록 복원 활동을 이어가고 있습니다.  
+      시민과 함께하는 ‘로드킬 제로 캠페인’을 통해 생태 감수성을 확산시키는 것이 우리의 목표입니다.</p>
     </div>
   </section>
 
-  <!-- 후원 / 문의 Section -->
-  <section class="cta fade-in">
-    <h2 class="section-title">후원 및 문의</h2>
-    <p class="section-desc">당신의 손길이 한 생태계를 살립니다.<br>리와일드 코리아와 함께 자연을 다시 일으켜 세우세요.</p>
-    <button onclick="alert('감사합니다. 후원 페이지는 준비 중입니다 🌿')">후원하기</button>
+  <section id="campaign">
+    <h3 class="section-title">🦊 캠페인 참여</h3>
+    <div class="content">
+      <p>리와일드 코리아의 로드킬 방지 캠페인에 참여해 주세요.  
+      작은 관심이 수많은 생명을 지킬 수 있습니다.</p>
+      <button>참여하기</button>
+    </div>
+  </section>
+
+  <section id="news">
+    <h3 class="section-title">📢 뉴스 & 스토리</h3>
+    <div class="content">
+      <p>최근 복원된 서식지와 시민 참여 활동 소식을 만나보세요.  
+      자연과 사람이 함께 숨 쉬는 미래를 만들어갑니다.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h3 class="section-title">💌 후원 & 문의</h3>
+    <div class="content">
+      <p>리와일드 코리아의 활동을 후원하시거나 문의가 있으신가요?  
+      이메일: <b>contact@rewildkorea.org</b></p>
+    </div>
   </section>
 
   <footer>
-    © 2025 리와일드 코리아 | 사람의 길을 비켜, 자연의 길을 돌려주다
+    <p>© 2025 리와일드 코리아 | Rewild Korea. All Rights Reserved.</p>
   </footer>
 
   <script>
-    // 스크롤 시 페이드인 효과
-    const sections = document.querySelectorAll('.fade-in');
+    const sections = document.querySelectorAll("section");
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          entry.target.classList.add("visible");
         }
       });
-    }, { threshold: 0.2 });
+    }, { threshold: 0.1 });
+
     sections.forEach(section => observer.observe(section));
   </script>
 </body>
